@@ -2,6 +2,7 @@ import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import {
+	fullscreen,
 	jumpBackwardMedium,
 	jumpForwardMedium,
 	nextFile,
@@ -44,6 +45,15 @@ const PlaybackControls = ({ isPlaying, ip, port, isEnabled }: PlaybackControlsPr
 			</TouchableOpacity>
 			<TouchableOpacity onPress={() => cmd(nextFile)} disabled={!isEnabled}>
 				<MaterialIcons name="skip-next" size={36} color="#FFFFFF" />
+			</TouchableOpacity>
+			<TouchableOpacity
+				accessibilityRole="button"
+				accessibilityLabel="Toggle fullscreen"
+				onPress={() => cmd(fullscreen)}
+				disabled={!isEnabled}
+				hitSlop={4}
+			>
+				<MaterialIcons name="fullscreen" size={36} color="#FFFFFF" />
 			</TouchableOpacity>
 		</View>
 	);
